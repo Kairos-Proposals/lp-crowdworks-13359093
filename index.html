@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kairos ご提案 | 新規オープン美容サロン様 Webサイト制作</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F7F4EF;
+    --charcoal:#2B2724;
+    --rose:#C77B87;
+    --rose-deep:#A85F6E;
+    --slate:#4C5A68;
+    --slate-deep:#334049;
+    --gold:#B18A52;
+    --line:#DCD5C9;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Noto Sans JP',sans-serif;
+    color:var(--charcoal);
+    background:var(--ivory);
+    line-height:1.85;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.serif{
+    font-family:'Shippori Mincho',serif;
+    letter-spacing:.04em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 32px;
+    background:rgba(247,244,239,0.85);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    font-family:'Shippori Mincho',serif;
+    font-size:1.3rem;
+    font-weight:700;
+    letter-spacing:.12em;
+  }
+  .logo span{color:var(--gold);}
+  header .tag{
+    font-size:.72rem;
+    letter-spacing:.15em;
+    color:#6b6459;
+  }
+  @media(max-width:600px){
+    header .tag{display:none;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding-top:90px;
+    overflow:hidden;
+    background:var(--ivory);
+  }
+  .hero-split{
+    position:absolute;
+    inset:0;
+    display:flex;
+  }
+  .hero-split .side{
+    flex:1;
+    height:100%;
+  }
+  .side.left{
+    background:linear-gradient(135deg,#EFD9DC 0%, var(--rose) 120%);
+    opacity:.55;
+  }
+  .side.right{
+    background:linear-gradient(225deg,#D7DEE3 0%, var(--slate) 120%);
+    opacity:.55;
+  }
+  .hero-content{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    padding:40px 20px;
+    max-width:780px;
+  }
+  .hero-emblem{
+    width:120px;
+    height:120px;
+    margin:0 auto 32px;
+    position:relative;
+  }
+  .hero-emblem .circle{
+    position:absolute;
+    width:80px;height:80px;
+    border-radius:50%;
+    top:20px;
+  }
+  .hero-emblem .c1{
+    left:8px;
+    background:radial-gradient(circle at 30% 30%, #E8B9C0, var(--rose-deep));
+    mix-blend-mode:multiply;
+  }
+  .hero-emblem .c2{
+    right:8px;
+    background:radial-gradient(circle at 70% 30%, #AFC0CC, var(--slate-deep));
+    mix-blend-mode:multiply;
+  }
+  .kairos-tag{
+    display:inline-block;
+    font-size:.75rem;
+    letter-spacing:.25em;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:6px 18px;
+    border-radius:30px;
+    margin-bottom:28px;
+  }
+  .hero h1{
+    font-size:2.5rem;
+    line-height:1.6;
+    font-weight:700;
+    color:var(--charcoal);
+    margin-bottom:18px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg,var(--rose-deep),var(--slate-deep));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    font-size:1rem;
+    color:#544f47;
+    font-weight:400;
+    max-width:520px;
+    margin:0 auto;
+  }
+  @media(max-width:600px){
+    .hero h1{font-size:1.7rem;}
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:28px;left:50%;
+    transform:translateX(-50%);
+    font-size:.68rem;
+    letter-spacing:.3em;
+    color:#8a8377;
+    z-index:2;
+  }
+
+  /* ===== Sections general ===== */
+  section{
+    padding:100px 0;
+    position:relative;
+  }
+  .section-head{
+    text-align:center;
+    margin-bottom:56px;
+  }
+  .section-head .kicker{
+    font-size:.72rem;
+    letter-spacing:.3em;
+    color:var(--gold);
+    display:block;
+    margin-bottom:14px;
+  }
+  .section-head h2{
+    font-size:1.9rem;
+    font-weight:700;
+  }
+  @media(max-width:600px){
+    section{padding:70px 0;}
+    .section-head h2{font-size:1.45rem;}
+  }
+
+  /* ===== Understanding ===== */
+  .understand{
+    background:var(--charcoal);
+    color:var(--ivory);
+  }
+  .understand .section-head h2{color:var(--ivory);}
+  .understand-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:0;
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .understand-cell{
+    padding:36px 32px;
+    font-size:.92rem;
+    font-weight:300;
+    line-height:2;
+  }
+  .understand-cell.women{
+    background:linear-gradient(160deg, rgba(199,123,135,0.25), transparent);
+    border-right:1px solid rgba(255,255,255,0.15);
+  }
+  .understand-cell.men{
+    background:linear-gradient(160deg, rgba(76,90,104,0.35), transparent);
+  }
+  .understand-cell h3{
+    font-size:1.05rem;
+    margin-bottom:14px;
+    color:var(--ivory);
+    letter-spacing:.08em;
+  }
+  .understand-cell.women h3::before{content:"◆ ";color:var(--rose);}
+  .understand-cell.men h3::before{content:"◆ ";color:var(--slate);}
+  @media(max-width:700px){
+    .understand-grid{grid-template-columns:1fr;}
+    .understand-cell.women{border-right:none;border-bottom:1px solid rgba(255,255,255,0.15);}
+  }
+  .understand-note{
+    text-align:center;
+    margin-top:36px;
+    font-size:.85rem;
+    color:#cfc9bd;
+    max-width:640px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  /* ===== Value cards ===== */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:28px;
+  }
+  @media(max-width:900px){
+    .cards{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:600px){
+    .cards{grid-template-columns:1fr;}
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:34px 28px;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px rgba(43,39,36,0.08);
+  }
+  .card .num{
+    font-family:'Shippori Mincho',serif;
+    font-size:.8rem;
+    color:var(--gold);
+    letter-spacing:.2em;
+    margin-bottom:16px;
+    display:block;
+  }
+  .card h3{
+    font-size:1.08rem;
+    margin-bottom:12px;
+    font-weight:700;
+  }
+  .card p{
+    font-size:.86rem;
+    color:#5a544b;
+  }
+  .card::after{
+    content:"";
+    position:absolute;
+    left:28px;bottom:0;
+    width:36px;height:3px;
+    background:linear-gradient(90deg,var(--rose),var(--slate));
+    border-radius:2px;
+  }
+
+  /* ===== Schedule ===== */
+  .schedule-section{
+    background:linear-gradient(180deg,#F0EAE2,var(--ivory));
+  }
+  .timeline{
+    position:relative;
+    max-width:720px;
+    margin:0 auto;
+    padding-left:26px;
+    border-left:2px solid var(--line);
+  }
+  .timeline-item{
+    position:relative;
+    padding:0 0 44px 26px;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .timeline-item::before{
+    content:"";
+    position:absolute;
+    left:-33px;top:4px;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--ivory);
+    border:3px solid var(--gold);
+  }
+  .timeline-item .day{
+    font-size:.75rem;
+    letter-spacing:.2em;
+    color:var(--gold);
+    margin-bottom:6px;
+    display:block;
+  }
+  .timeline-item h3{
+    font-size:1.05rem;
+    margin-bottom:8px;
+    font-weight:700;
+  }
+  .timeline-item p{
+    font-size:.86rem;
+    color:#5a544b;
+  }
+
+  /* ===== Closing ===== */
+  .closing{
+    background:linear-gradient(120deg,var(--slate-deep) 0%, var(--charcoal) 55%, var(--rose-deep) 130%);
+    color:var(--ivory);
+    text-align:center;
+  }
+  .closing h2{
+    font-size:1.9rem;
+    margin-bottom:18px;
+  }
+  .closing p{
+    max-width:560px;
+    margin:0 auto 36px;
+    color:#eae5db;
+    font-size:.92rem;
+  }
+  .cta-btn{
+    display:inline-block;
+    background:var(--ivory);
+    color:var(--charcoal);
+    padding:16px 46px;
+    border-radius:40px;
+    font-weight:700;
+    letter-spacing:.12em;
+    font-size:.9rem;
+    transition:transform .2s ease, background .2s ease;
+    border:1px solid transparent;
+  }
+  .cta-btn:hover{
+    transform:translateY(-3px);
+    background:var(--gold);
+    color:#fff;
+  }
+  .closing-sub{
+    margin-top:26px;
+    font-size:.75rem;
+    letter-spacing:.15em;
+    color:#cbc4b8;
+  }
+
+  footer{
+    text-align:center;
+    padding:28px 20px;
+    font-size:.72rem;
+    letter-spacing:.15em;
+    color:#8a8377;
+    background:var(--ivory);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KAIRO<span>S</span></div>
+  <div class="tag">WEB PROPOSAL FOR "YKV" 様</div>
+</header>
+
+<section class="hero">
+  <div class="hero-split">
+    <div class="side left"></div>
+    <div class="side right"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-emblem">
+      <div class="circle c1"></div>
+      <div class="circle c2"></div>
+    </div>
+    <span class="kairos-tag">KAIROS PROPOSAL</span>
+    <h1>ひとつのサロンに、<br><em>ふたつの入口</em>を。</h1>
+    <p class="lead">
+      女性のための時間、男性のための時間。<br>
+      その違いをホームページの「導線」から美しく設計する——<br>
+      新規オープンされる貴サロンのブランド体験を、私たちがかたちにします。
+    </p>
+  </div>
+  <div class="scroll-cue">S C R O L L</div>
+</section>
+
+<section class="understand">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">UNDERSTANDING YOUR VISION</span>
+      <h2>ご依頼内容、しっかり拝見いたしました</h2>
+    </div>
+    <div class="understand-grid">
+      <div class="understand-cell women">
+        <h3>WOMEN'S PAGE</h3>
+        女性のお客様には、上品で柔らかな配色の中で、メニューやこだわりを丁寧に伝える構成を。
+        参考サイト「muppi-de-oppi」のような、写真とタイポグラフィが呼吸する余白のあるデザインを想定しています。
+      </div>
+      <div class="understand-cell men">
+        <h3>MEN'S PAGE</h3>
+        男性のお客様には、落ち着きと信頼感のあるトーンへ切り替え。
+        同じ情報構造でも「行きたくなる理由」が異なることを踏まえ、メニュー内容の差分にも柔軟に対応します。
+      </div>
+    </div>
+    <p class="understand-note">
+      TOPページで男女の遷移を分岐させ、背景色・雰囲気を出し分ける——これは単なるデザインの好みではなく、
+      「誰のためのサロンか」を最初の3秒で伝える設計だと理解しています。WordPressでの実装、レスポンシブ対応、
+      1週間〜1週間半という短納期、すべて前提としてお受けいたします。
+    </p>
+  </div>
+</section>
+
+<section class="value">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">WHAT KAIROS CAN OFFER</span>
+      <h2>Kairosがご提供できること</h2>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="num">01</span>
+        <h3>男女分岐トップページ設計</h3>
+        <p>TOPページで男性・女性それぞれの導線をワンクリックで切り替え。背景トーン・写真の見せ方まで、性別ごとに世界観を作り分けます。</p>
+      </div>
+      <div class="card">
+        <span class="num">02</span>
+        <h3>WordPress実装</h3>
+        <p>オープン後もサロン様ご自身でメニューや価格を更新できるよう、管理しやすい構造でテーマを構築します。</p>
+      </div>
+      <div class="card">
+        <span class="num">03</span>
+        <h3>レスポンシブ完全対応</h3>
+        <p>予約前のお客様はスマホでの閲覧が大半。スマホ・タブレット・PCすべてで美しく崩れないレイアウトを実現します。</p>
+      </div>
+      <div class="card">
+        <span class="num">04</span>
+        <h3>SEO基本設計</h3>
+        <p>地域名・サロン名での検索に対応できるよう、構造化・メタ情報・表示速度を含めた基礎設計を行います。</p>
+      </div>
+      <div class="card">
+        <span class="num">05</span>
+        <h3>ご予算内での丁寧な進行</h3>
+        <p>10万〜13万円のご予算、1週間〜1週間半のご希望納期。追加費用のご提案は行わず、範囲を明確にした上でお受けします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="schedule-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">SCHEDULE IMAGE</span>
+      <h2>進め方・スケジュールイメージ</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="day">DAY 1</span>
+        <h3>キックオフ・素材確認</h3>
+        <p>チャットワークまたは通話にて要件をすり合わせ。ご提供いただく画像・テキストを確認し、TOPページの男女分岐デザインの方向性を決定します。</p>
+      </div>
+      <div class="timeline-item">
+        <span class="day">DAY 2-4</span>
+        <h3>デザイン制作</h3>
+        <p>参考サイトのテイストを踏まえ、TOPページ（男性・女性2パターン）のデザインカンプを作成し、ご確認いただきます。</p>
+      </div>
+      <div class="timeline-item">
+        <span class="day">DAY 5-8</span>
+        <h3>WordPressコーディング</h3>
+        <p>トップページ、商品紹介、地図、お問い合わせ、店舗情報、会社概要、利用規約まで、全ページを実装。レスポンシブ・SEO設定も並行して行います。</p>
+      </div>
+      <div class="timeline-item">
+        <span class="day">DAY 9-10</span>
+        <h3>確認・修正・納品</h3>
+        <p>表示崩れ・動作確認、軽微な修正対応を行い、ご希望の1週間〜1週間半以内での納品を目指します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>まずは一度、お話しさせてください。</h2>
+    <p>
+      テンプレートやAI任せのご提案ではなく、貴サロンの「男女それぞれの物語」をきちんと汲み取った上で
+      設計いたします。チャットワークでの通話も歓迎です。ポートフォリオ・実績もあわせてお見せいたします。
+    </p>
+    <a href="#" class="cta-btn">Kairosに相談してみる</a>
+    <div class="closing-sub">RESPONSE WITHIN 24H ／ CHATWORK OK ／ WORDPRESS対応可</div>
+  </div>
+</section>
+
+<footer>
+  © KAIROS — WEB &amp; SYSTEM DEVELOPMENT TEAM
+</footer>
+
+</body>
+</html>
